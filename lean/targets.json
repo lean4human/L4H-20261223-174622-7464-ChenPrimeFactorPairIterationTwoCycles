@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-174622-7464-ChenPrimeFactorPairIterationTwoCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf",
+      "source": {
+        "revision": "2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+        "path": "README.md",
+        "sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95",
+        "authors": [
+          "Chen Honghao"
+        ],
+        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and eight. First conjecture, the two destinations for multiplier two.",
+        "prior_credit": "Chen Honghao proposed the first conjecture in A399797. In Open Math Agents, thatoneguy006 stated both conjectures, Ciphore separated them, Draconna reduced this one to two cases involving runs of primes, and YizhiJiao checked the two cycles and gave a conditional descent argument. The long runs still pose an open case there."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nFor $k=2$, does every integer $n\\ge2$ admit an integer $t\\ge0$ with\n$$F_2^t(n)\\in\\{4,5\\}?$$\nHere $4$ is fixed and the other cycle runs through $5,11,23,47,95,24,10,7,15,8,6$ in that order before returning to $5$.",
+          "title": "Does every orbit reach four or five under the prime and factor pair rule with multiplier two?",
+          "value": "A single visit to either destination settles the subsequent orbit. The question asks whether every start has such a visit."
+        },
+        "zh": {
+          "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n取 $k=2$。是否对每个整数 $n\\ge2$，都存在整数 $t\\ge0$ 使得\n$$F_2^t(n)\\in\\{4,5\\}?$$\n其中 $4$ 是不动点。另一个循环依次经过 $5,11,23,47,95,24,10,7,15,8,6$，然后回到 $5$。",
+          "title": "乘数为二时，素数与因数对迭代一定会经过四或五吗？",
+          "value": "到达四或五后，后续轨道就确定了。问题在于每个起点是否都能到达其中之一。"
+        }
+      }
+    }
+  }
 }
