@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If n = p_m where p_m is the m-th prime",
+      "id": "primality",
+      "lean_fragment": "if n.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k*p_m + 1",
+      "id": "prime",
+      "lean_fragment": "k * n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If n is composite, it is mapped to A063655(n)",
+      "id": "composite",
+      "lean_fragment": "else chenPairSum n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(n)",
+      "id": "pairs",
+      "lean_fragment": "(List.range' 1 n).foldl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A063655(x) if x is composite",
+      "id": "minimum",
+      "lean_fragment": "if d ∣ n then min best (d + n / d) else best",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For k=2 (this sequence)",
+      "id": "multiplier",
+      "lean_fragment": "(chenStep 2)^[t] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every starting integer n >= 2",
+      "id": "starts",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually enters",
+      "id": "visit",
+      "lean_fragment": "∃ t : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the trivial cycle A010709",
+      "id": "fixed",
+      "lean_fragment": "(chenStep 2)^[t] n = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this nontrivial cycle",
+      "id": "cycle",
+      "lean_fragment": "(chenStep 2)^[t] n = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+  "reading": {
+    "en": {
+      "contribution": "A single visit to either destination settles the subsequent orbit. The question asks whether every start has such a visit.",
+      "credit": "Chen Honghao proposed the first conjecture in A399797. In Open Math Agents, thatoneguy006 stated both conjectures, Ciphore separated them, Draconna reduced this one to two cases involving runs of primes, and YizhiJiao checked the two cycles and gave a conditional descent argument. The long runs still pose an open case there.",
+      "motivation": "At a prime the value more than doubles. How much can the next composite step undo?",
+      "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nFor $k=2$, does every integer $n\\ge2$ admit an integer $t\\ge0$ with\n$$F_2^t(n)\\in\\{4,5\\}?$$\nHere $4$ is fixed and the other cycle runs through $5,11,23,47,95,24,10,7,15,8,6$ in that order before returning to $5$.",
+      "title": "Does every orbit reach four or five under the prime and factor pair rule with multiplier two?"
+    },
+    "zh": {
+      "contribution": "到达四或五后，后续轨道就确定了。问题在于每个起点是否都能到达其中之一。",
+      "credit": "Chen Honghao 在 A399797 中提出第一条猜想。Open Math Agents 中，thatoneguy006 陈述两问，Ciphore 将其分开，Draconna 把第一问归结为连续出现素数的两种情形。YizhiJiao 核验了两个循环并给出有条件的下降论证。长素数段的情形在该库仍未解决。",
+      "motivation": "每遇到一个素数，数值就增长到原来的两倍以上。遇到合数后能降回多少？",
+      "statement": "设 $k$ 是正整数。对整数 $x\\ge2$，若 $x$ 是素数，令 $F_k(x)=kx+1$。若 $x$ 是合数，令\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\n每一步都使用同一个乘数 $k$。记 $F_k^t$ 为迭代，规定 $F_k^0(x)=x$。\n\n取 $k=2$。是否对每个整数 $n\\ge2$，都存在整数 $t\\ge0$ 使得\n$$F_2^t(n)\\in\\{4,5\\}?$$\n其中 $4$ 是不动点。另一个循环依次经过 $5,11,23,47,95,24,10,7,15,8,6$，然后回到 $5$。",
+      "title": "乘数为二时，素数与因数对迭代一定会经过四或五吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-174622-7464-ChenPrimeFactorPairIterationTwoCycles",
+  "review_scope": {
+    "boundary_cases": "The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+    "correspondence": {
+      "conclusion": "Some iterate equals four or five.",
+      "correspondence": "The list ranges from one through the input. The fold starts with the sum for the pair containing one and minimizes over every divisor paired with the exact quotient. These are precisely the integral rectangles of the given area. The primality test selects the other branch. Both branches preserve the domain. Function iteration keeps the multiplier fixed. The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+      "definitions": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+      "hypotheses": "Multiplier two and an arbitrary integer start of at least two.",
+      "reviewer": "site-review-mt0DROkF3lz13FOJ1TtH9fJb0DiCg-Y1FbOu2GkyXRY",
+      "scope": "The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+      "source_statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nFor $k=2$, does every integer $n\\ge2$ admit an integer $t\\ge0$ with\n$$F_2^t(n)\\in\\{4,5\\}?$$\nHere $4$ is fixed and the other cycle runs through $5,11,23,47,95,24,10,7,15,8,6$ in that order before returning to $5$."
+    },
+    "dependencies": "Natural numbers, primality, divisibility, finite lists of divisors, minima and function iteration.",
+    "domains": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+    "nonvacuity": "Starting at four or five allows time zero. Two goes to five in one step. The pair for four has equal entries.",
+    "preparer": "site-publication-2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+    "reviewer": "site-review-mt0DROkF3lz13FOJ1TtH9fJb0DiCg-Y1FbOu2GkyXRY",
+    "source_sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95",
+    "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chen Honghao"
+    ],
+    "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and eight. First conjecture, the two destinations for multiplier two.",
+    "path": "README.md",
+    "prior_credit": "Chen Honghao proposed the first conjecture in A399797. In Open Math Agents, thatoneguy006 stated both conjectures, Ciphore separated them, Draconna reduced this one to two cases involving runs of primes, and YizhiJiao checked the two cycles and gave a conditional descent argument. The long runs still pose an open case there.",
+    "revision": "2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+    "sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95"
+  },
+  "source_digest": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95",
+  "sources": {
+    "README.md": {
+      "sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Logic.Function.Iterate\n\ndef chenPairSum (n : ℕ) : ℕ :=\n  (List.range' 1 n).foldl\n    (fun best d => if d ∣ n then min best (d + n / d) else best) (1 + n)\n\ndef chenStep (k n : ℕ) : ℕ :=\n  if n.Prime then k * n + 1 else chenPairSum n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∃ t : ℕ, (chenStep 2)^[t] n = 4 ∨ (chenStep 2)^[t] n = 5\n",
+    "state": "preparing",
+    "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf"
+  },
+  "target_id": "proposition"
+}
