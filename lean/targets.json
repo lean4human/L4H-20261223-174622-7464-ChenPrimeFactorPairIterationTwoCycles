@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf",
-      "source": {
-        "revision": "2ec00bb8a53bbd3875db95a06a138707ac17ffae",
-        "path": "README.md",
-        "sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95",
-        "authors": [
-          "Chen Honghao"
-        ],
-        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and eight. First conjecture, the two destinations for multiplier two.",
-        "prior_credit": "Chen Honghao proposed the first conjecture in A399797. In Open Math Agents, thatoneguy006 stated both conjectures, Ciphore separated them, Draconna reduced this one to two cases involving runs of primes, and YizhiJiao checked the two cycles and gave a conditional descent argument. The long runs still pose an open case there."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nFor $k=2$, does every integer $n\\ge2$ admit an integer $t\\ge0$ with\n$$F_2^t(n)\\in\\{4,5\\}?$$\nHere $4$ is fixed and the other cycle runs through $5,11,23,47,95,24,10,7,15,8,6$ in that order before returning to $5$.",
@@ -35,7 +23,43 @@
           "title": "乘数为二时，素数与因数对迭代一定会经过四或五吗？",
           "value": "到达四或五后，后续轨道就确定了。问题在于每个起点是否都能到达其中之一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+        "correspondence": {
+          "conclusion": "Some iterate equals four or five.",
+          "correspondence": "The list ranges from one through the input. The fold starts with the sum for the pair containing one and minimizes over every divisor paired with the exact quotient. These are precisely the integral rectangles of the given area. The primality test selects the other branch. Both branches preserve the domain. Function iteration keeps the multiplier fixed. The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+          "definitions": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+          "hypotheses": "Multiplier two and an arbitrary integer start of at least two.",
+          "reviewer": "site-review-mt0DROkF3lz13FOJ1TtH9fJb0DiCg-Y1FbOu2GkyXRY",
+          "scope": "The fixed point is four. The displayed cycle returns to five, so a visit anywhere on that cycle leads to a visit to five. The time can depend on the start.",
+          "source_statement": "For a positive integer $k$, define $F_k$ on integers $x\\ge2$. If $x$ is prime, put $F_k(x)=kx+1$. If $x$ is composite, put\n$$F_k(x)=\\min\\{u+v:u,v\\in\\mathbb Z_{>0},\\ uv=x\\}.$$\nThe same multiplier is used at every step. Write $F_k^t$ for iteration and $F_k^0(x)=x$.\n\nFor $k=2$, does every integer $n\\ge2$ admit an integer $t\\ge0$ with\n$$F_2^t(n)\\in\\{4,5\\}?$$\nHere $4$ is fixed and the other cycle runs through $5,11,23,47,95,24,10,7,15,8,6$ in that order before returning to $5$."
+        },
+        "dependencies": "Natural numbers, primality, divisibility, finite lists of divisors, minima and function iteration.",
+        "domains": "The multiplier is a fixed positive integer. The start is an integer at least two. Factor pairs are positive and may have equal entries. Time starts at zero.",
+        "evidence": {
+          "audit_sha256": "0287d0ac1078328f26e57ec021e303ef40471bacab1147f027f258c187e8c959",
+          "owner_pull_request": 1,
+          "proposal_sha256": "abb2e2519fee3914bfe59f1b0d596b2361aad7c55ca79f324294bd3a48a02cec"
+        },
+        "nonvacuity": "Starting at four or five allows time zero. Two goes to five in one step. The pair for four has equal entries.",
+        "preparer": "site-publication-2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+        "reviewer": "site-review-mt0DROkF3lz13FOJ1TtH9fJb0DiCg-Y1FbOu2GkyXRY",
+        "source_sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95",
+        "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf"
+      },
+      "source": {
+        "authors": [
+          "Chen Honghao"
+        ],
+        "locator": "Chen Honghao, OEIS A399797, revision sixty, lines five, six and eight. First conjecture, the two destinations for multiplier two.",
+        "path": "README.md",
+        "prior_credit": "Chen Honghao proposed the first conjecture in A399797. In Open Math Agents, thatoneguy006 stated both conjectures, Ciphore separated them, Draconna reduced this one to two cases involving runs of primes, and YizhiJiao checked the two cycles and gave a conditional descent argument. The long runs still pose an open case there.",
+        "revision": "2ec00bb8a53bbd3875db95a06a138707ac17ffae",
+        "sha256": "ea3f956056d3e8d4ef5d5fe7acbd44097d8920100a940b4f2dc7b6c446a04a95"
+      },
+      "state": "ready",
+      "target_digest": "098965829e1c5aab967b60f91de2eb72e4c4c1b0a172027a689ee7619f1f00bf"
     }
   }
 }
